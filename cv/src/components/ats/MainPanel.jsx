@@ -1,5 +1,5 @@
 // MainPanel.jsx
-import React from 'react';
+
 import './MainPanel.css';
 
 const MainPanel = ({ data, leng, type }) => {

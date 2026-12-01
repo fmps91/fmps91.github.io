@@ -450,6 +450,14 @@
                     {
                         "titulo": "CertiProf Scrum Foundation",
                         "dir": "scrum.png"
+                    },
+                    {
+                        "titulo": "CERTIFICADO DE DESARROLLO CON IA",
+                        "dir": "md0.jpg"
+                    },
+                    {
+                        "titulo": "CERTIFICADO DE INICIACIÓN AL DESARROLLO CON IA",
+                        "dir": "md1.jpg"
                     }
                 ]
             }
@@ -606,8 +614,12 @@
                         "dir": "azure.png"
                     },
                     {
-                        "titulo": "CertiProf Scrum Foundation",
-                        "dir": "scrum.png"
+                        "titulo": "CERTIFICATE OF DEVELOPMENT WITH IA",
+                        "dir": "md0.jpg"
+                    },
+                    {
+                        "titulo": "CERTIFICATE OF INITIATION TO DEVELOPMENT WITH IA",
+                        "dir": "md1.jpg"
                     }
                 ]
             }

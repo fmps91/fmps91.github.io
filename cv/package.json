@@ -6,6 +6,8 @@
   "scripts": {
     "dev": " NODE_ENV=development node scriptLines && vite",
     "build": "vite build && cp -R src/assets/images page && cp -R src/assets/librarys page && NODE_ENV=production node scriptLines && mv -fv page/* ..",
+    "build:clean": "vite build && cp -R src/assets/images page && cp -R src/assets/librarys page && NODE_ENV=production node scriptLines && mv -fv page/* ..",
+    "build:docker": "vite build && cp -R src/assets/images page && cp -R src/assets/librarys page && NODE_ENV=production node scriptLines",
     "lint": "eslint .",
     "preview": "vite preview"
   },

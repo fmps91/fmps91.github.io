@@ -1,4 +1,4 @@
-import "./progress.css"
+import "./ProgressBar.css"
 
 export default function ProgressBar({ value, max }) {
     return (

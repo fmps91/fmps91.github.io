@@ -66,9 +66,11 @@ body{
 
   #idfooter{
     width: auto;
+    margin: auto;
   }
   #rigthHtml{
     width: auto;
+    margin: auto;
   }
 }
 
@@ -102,11 +104,11 @@ body{
     padding: auto;
   }
 
-  #cv > div> a{
+  div> a{
     font-size: 20px;
   }
   
-  #cv > div> p{
+  div> p{
     font-size: 20px;
   }
 

@@ -11,9 +11,12 @@ import MainPanel from './components/ats/MainPanel';
 import React, { useCallback, useEffect, useState } from 'react';
 import Checkbox from './components/checkboxCV/Checkbox';
 import MultiSelect from './components/selectLanguage/MultiSelect';
+import { useGeneratePDF } from './hooks/covertPdf/useGeneratePDF';
+import FormPDF from './components/formPDF/formPDF';
+import { loadConfig } from './utils/local';
 
 function App() {
-
+  const [showDownload, setShowDownload] = useState(false);
   const [showConfig, setShowConfig] = useState(false);
   const [showATS, setShowATS] = useState(false);
   const [showCV, setShowCV] = useState(true);
@@ -21,6 +24,8 @@ function App() {
   const [leng, setLeng] = useState('es');
   const [selectedLanguage, setSelectedLanguage] = useState('Español');
   const [label, setLabel] = useState('CV')
+
+  const { generatePDF, isGenerating, error } = useGeneratePDF();
 
   // Opciones de lenguajes
   const languageOptions = [
@@ -43,8 +48,10 @@ function App() {
       setLabel("ATS")
     }
 
-    //console.log('value: ', valueCheck, "  ats: ", showATS, "  cv: ", showCV)
   };
+
+
+
 
   // Manejador para el select de lenguaje único - CORREGIDO
   const handleLanguageSelection = (selected) => {
@@ -68,8 +75,16 @@ function App() {
     // Cambiar idioma
     if (key === 'e') {
       setShowConfig(prev => !prev);
-    } 
-    
+    }
+
+    if (key === 'a') {
+      setShowDownload(prev => !prev);
+    }
+
+    if (key === 'd') {
+      generatePDF(event);
+    }
+
   }, []); // Dependencias vacías si no usa variables externas
 
   useEffect(() => {
@@ -82,43 +97,51 @@ function App() {
   return (
     <div>
 
-    {showConfig && (
-      <div id='config'>
-        
-        <div className="config-section">
-          <MultiSelect
-            options={languageOptions}
-            label="Selecciona lenguaje"
-            placeholder="Elige el idioma"
-            onSelectionChange={handleLanguageSelection}
-            selectedOption={selectedLanguage}
-          />
-        </div>
+      
 
-        <div className="config-section">
-          <Checkbox onChange={handleCheckboxChange} label={label} checked={valueCheck} />
-        </div>
+      {showConfig && (
+        <div id='config'>
 
-      </div>
+          <div className="config-section">
+            <MultiSelect
+              options={languageOptions}
+              label="Selecciona lenguaje"
+              placeholder="Elige el idioma"
+              onSelectionChange={handleLanguageSelection}
+              selectedOption={selectedLanguage}
+            />
+          </div>
+
+          <div className="config-section">
+            <Checkbox onChange={handleCheckboxChange} label={label} checked={valueCheck} />
+          </div>
+
+        </div>
       )}
 
+      {showDownload && (
+        <div id='pdf'>
+          <FormPDF />
+        </div>
+      )}
 
-      <div>
-        {showATS && (
-          <MainPanel data={allJson.ats} leng={leng} type={allLeng[''+leng]}></MainPanel>
-        )}
+      {showATS && 
+
+      <div id='ats'>
+        <MainPanel data={allJson.ats} leng={leng} type={allLeng['' + leng]}></MainPanel>
       </div>
+      }
 
       {showCV && (
         <div>
           <div id="container">
 
             <div id='left'>
-              <LeftPanel data={allJson.cv[''+leng]['left']} type={allLeng[''+leng]} leng={leng}></LeftPanel>
+              <LeftPanel data={allJson.cv['' + leng]['left']} type={allLeng['' + leng]} leng={leng}></LeftPanel>
             </div>
 
             <div id='rigth'>
-              <RigthPanel data={allJson.cv[''+leng]['rigth']} type={allLeng[''+leng]}></RigthPanel>
+              <RigthPanel data={allJson.cv['' + leng]['rigth']} type={allLeng['' + leng]}></RigthPanel>
             </div>
 
           </div>
@@ -134,9 +157,9 @@ function App() {
               </div>
             </div>
           </div>
-
         </div>
       )}
+
 
     </div>
   )

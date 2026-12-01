@@ -1,0 +1,67 @@
+npm i -g express cors morgan
+
+cat > index.js <<'EOF'
+const express = require('express');
+const app = express();
+const port = 3000;
+
+app.get('/', (req, res) => {
+  res.send('¡Hola, mundo desde Docker!');
+});
+
+app.listen(port, () => {
+  console.log(`Servidor escuchando en http://localhost:${port}`);
+});
+EOF
+
+docker run --rm -v "$(pwd)":/app -w /app node:26-slim npm init -y
+
+docker run --rm -v "$(pwd)":/app -w /app node:26-slim npm pkg set scripts.start="node index.js"
+
+
+docker run --rm -v "$(pwd)":/app -w /app node:26-slim npm install express
+
+
+Modify index.js	
+const express = require('express');
+const app = express();
+const port = 3000;
+
+
+app.listen(3000, '0.0.0.0', () => {
+  console.log(`Servidor escuchando en http://localhost:${port}`);
+});
+
+docker run --rm -p 3000:3000 -v "$(pwd)":/app -w /app node:26-slim npm start
+
+docker run --rm -it -p 3000:3000 -v "$(pwd)":/app -w /app node:26-slim npm start
+
+docker run --rm -it -p 3000:3000 -v "$(pwd)":/app -w /app node:26-slim node index.js
+
+docker stop idcontainer
+
+
+#proyect cv opcion 1
+para esto vamos a realizar los siguientes pasos:
+1. descargar el repositorio de github
+git clone https://github.com/fmps91/fmps91.github.io.git
+2. instalar las dependencias con npm install
+docker run --rm -p 4001:4001 -v "$(pwd)"/fmps91.github.io/cv:/app -w /app node:26-slim npm i
+2. instalar las dependencias con npm install
+docker run --rm -p 3000:3000 -v "$(pwd)"/fmps91.github.io/cv:/app -w /app node:26-slim sh -c "npm run dev"
+docker run --rm -it -p 4001:4001 -v "$(pwd)"/fmps91.github.io/cv:/app -w /app node:26-slim npm run dev -- --host 0.0.0.0
+3. crear un archivo index.js con el siguiente contenido:
+4. ejecutar el servidor con npm start
+
+#proyect cv opcion 2
+para esto vamos a realizar los siguientes pasos:
+1. descargar el repositorio de github
+git clone https://github.com/fmps91/fmps91.github.io.git
+2. abrir el editor de codigo
+abre la ventana del explorador de archivos donde se encuentra el proyecto cv
+abre tu editor de codigo con vscode o cualquier otro editor
+buscamos el proyecto de git y lo colamos la carpeta del proyecto en el editor
+comando dir en windows para ver el directorio actual
+y el mac o linux es pwd
+3. dockerizar el proyecto
+docker run --name cv -p 4000:80 cv:1.0

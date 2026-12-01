@@ -1,6 +1,6 @@
 
 import "./Rigth.css"
-import ProgressBar from '../../hooks/ProgressBar';
+import ProgressBar from '../../hooks/ProgressBar/ProgressBar';
 
 export default function RigthPanel({ data, type  }) {
     /* console.log("data rigth: ", Object.keys(data))
