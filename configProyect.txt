@@ -55,13 +55,19 @@ docker run --rm -it -p 4001:4001 -v "$(pwd)"/fmps91.github.io/cv:/app -w /app no
 
 #proyect cv opcion 2
 para esto vamos a realizar los siguientes pasos:
+
 1. descargar el repositorio de github
 git clone https://github.com/fmps91/fmps91.github.io.git
+
 2. abrir el editor de codigo
 abre la ventana del explorador de archivos donde se encuentra el proyecto cv
 abre tu editor de codigo con vscode o cualquier otro editor
 buscamos el proyecto de git y lo colamos la carpeta del proyecto en el editor
 comando dir en windows para ver el directorio actual
 y el mac o linux es pwd
+
 3. dockerizar el proyecto
-docker run --name cv -p 4000:80 cv:1.0
+docker run --name cv -p 4001:80 cv:2.0.0.1.0
+
+3. ver en el navegador
+http://localhost:4001

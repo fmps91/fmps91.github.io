@@ -451,4 +451,4 @@ permite visualizar el readme
 command + shift + v
 
 para abrir del Diagrama.drawio
-descargar la aplicacion drawio de internet o abrir en el navegador
+descargar la aplicacion drawio de internet o abrir en el navegador.
