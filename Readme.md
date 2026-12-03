@@ -49,4 +49,6 @@ se agregen al index.html para que funcione la app en producción
 
 demo de uso de CV
 
-[Watch the video on YouTube](https://www.youtube.com/watch?v=v5_gz_25gC0)
+[What's New in the proyect](https://www.youtube.com/watch?v=OCA-F0-yWLY)
+
+[Watch the video on YouTube](https://www.youtube.com/watch?v=OCA-F0-yWLY)

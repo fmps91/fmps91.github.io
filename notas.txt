@@ -452,3 +452,6 @@ command + shift + v
 
 para abrir del Diagrama.drawio
 descargar la aplicacion drawio de internet o abrir en el navegador.1
+
+para la proxima version dire paso a paso poner 
+los archivos en los assets/images

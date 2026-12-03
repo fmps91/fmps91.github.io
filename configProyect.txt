@@ -21,6 +21,8 @@ docker run --rm -v "$(pwd)":/app -w /app node:26-slim npm pkg set scripts.start=
 
 docker run --rm -v "$(pwd)":/app -w /app node:26-slim npm install express
 
+docker run --rm -v "$(pwd)"/cv:/app -w /app node:26-slim npm install
+
 
 Modify index.js	
 const express = require('express');
@@ -38,6 +40,10 @@ docker run --rm -it -p 3000:3000 -v "$(pwd)":/app -w /app node:26-slim npm start
 
 docker run --rm -it -p 3000:3000 -v "$(pwd)":/app -w /app node:26-slim node index.js
 
+docker run --rm -p 4001:4001 -v "$(pwd)"/cv:/app -w /app node:26-slim sh -c "npm run build:docker"
+
+docker run --rm -p 4001:4001 -v "$(pwd)"/fmps91.github.io/cv:/app -w /app node:26-slim sh -c "npm run build:docker"
+
 docker stop idcontainer
 
 
@@ -47,11 +53,29 @@ para esto vamos a realizar los siguientes pasos:
 git clone https://github.com/fmps91/fmps91.github.io.git
 2. instalar las dependencias con npm install
 docker run --rm -p 4001:4001 -v "$(pwd)"/fmps91.github.io/cv:/app -w /app node:26-slim npm i
-2. instalar las dependencias con npm install
-docker run --rm -p 3000:3000 -v "$(pwd)"/fmps91.github.io/cv:/app -w /app node:26-slim sh -c "npm run dev"
+3. ejecutar el proyecto con npm run dev
+
 docker run --rm -it -p 4001:4001 -v "$(pwd)"/fmps91.github.io/cv:/app -w /app node:26-slim npm run dev -- --host 0.0.0.0
-3. crear un archivo index.js con el siguiente contenido:
-4. ejecutar el servidor con npm start
+para hacer correr el proyeecto en el terminal
+
+control + c
+para detener el terminal
+
+4. construir el proyecto con npm run build:docker
+docker run --rm -p 4001:4001 -v "$(pwd)"/fmps91.github.io/cv:/app -w /app node:26-slim sh -c "npm run build:docker"
+
+5. ejecutar archivo para ejecutar limpieza y copiar archivos
+./script_mac_ubuntu.sh
+cp -R fmps91.github.io/cv/page/* fmps91.github.io
+5. instalar http-server
+docker run --rm -p 4001:4001 -v "$(pwd)"/fmps91.github.io/cv:/app -w /app node:26-slim npm i -g http-server
+6. ejecutar el script para poner tus archivos localmente en el proyecto
+docker run --rm -it -p 4001:4001 -v "$(pwd)"/page:/app -w /app node:26-slim npx http-server page -p 4001 
+docker run --rm -p 4001:4001 -v "$(pwd)"/page:/app -w /app node:26-slim sh -c "npm i -g http-server && http-server page -p 4001"
+docker run --rm -it -p 4001:4001 -v "$(pwd)"/page:/app -w /app node:26-slim npx http-server page -p 4001 --proxy http://localhost:8080
+
+para ver el funcionamiento de proyecto dirijirte y añade liveserver en vscode
+
 
 #proyect cv opcion 2
 para esto vamos a realizar los siguientes pasos:
